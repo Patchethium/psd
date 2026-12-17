@@ -58,13 +58,19 @@ fn layer_with_clipping() {
         psd.layer_by_name("Clipping base")
             .unwrap()
             .is_clipping_mask(),
-        true
+        false
     );
     assert_eq!(
         psd.layer_by_name("First clipped layer")
             .unwrap()
             .is_clipping_mask(),
-        false
+        true
+    );
+    assert_eq!(
+        psd.layer_by_name("Second clipped layer")
+            .unwrap()
+            .is_clipping_mask(),
+        true
     );
 }
 

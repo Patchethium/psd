@@ -113,7 +113,7 @@ impl LayerProperties {
         self.opacity
     }
 
-    /// If true, the layer is clipping mask
+    /// If true, the layer is clipped to the base layer below (PSD clipping byte != 0).
     pub fn is_clipping_mask(&self) -> bool {
         self.clipping_mask
     }

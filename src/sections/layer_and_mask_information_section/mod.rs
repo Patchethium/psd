@@ -376,8 +376,9 @@ fn read_layer_record(cursor: &mut PsdCursor) -> Result<LayerRecord, PsdLayerErro
 
     let opacity = cursor.read_u8();
 
+    // Clipping: 0 = base, 1 = non-base (clipped to the base layer below).
     let clipping_base = cursor.read_u8();
-    let clipping_base = clipping_base == 0;
+    let clipping_base = clipping_base != 0;
 
     // We do not currently parse all flags, only visible
     // Flags:
